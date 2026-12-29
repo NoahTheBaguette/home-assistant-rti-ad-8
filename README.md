@@ -1,49 +1,100 @@
 # RTI AD-8 for Home Assistant
 
-Unofficial. Each zone becomes its own media player and device.
+Unofficial integration for the RTI AD-8 (8 sources, 8 zones) over RS-232 through a
+serial-to-Ethernet bridge. Not affiliated with RTI. Developed with one AD-8 and a
+USR-TCP232-302; other firmware, bridges and the AD-8x are untested.
 
-## 1. Set up the USR-TCP232-302
-The factory address is 192.168.0.7 (login admin / admin). If your network isn't 192.168.0.x,
-temporarily give your computer an address like 192.168.0.50 to reach it.
+## Features
+- One media player and device per zone, so each can go in its own area
+- Setup wizard, plus a **Configure** menu for later changes
+- Name inputs and zones, hide unused ones, choose allowed sources per zone
+- Optional source to select when a zone turns on
+- Power, source, volume and mute
+- General volume limits, with optional limits per source, shown as 0-100%
+- Status read from the amp every 30 seconds
+- Optional link from an input to a media player (track info and play/pause/skip)
 
-- IP: a fixed address on your network
-- Work mode: **TCP Server** (factory default is TCP Client)
-- Local port: **20108**
-- Serial: **9600**, 8 data bits, no parity, 1 stop bit (factory default is 115200)
+## What you need
+- RTI AD-8 and Home Assistant with HACS
+- Serial-to-Ethernet bridge, and possibly a null-modem adapter
 
-Save and restart the converter.
+## 1. Set up the bridge
+On the USR-TCP232-302 (factory address 192.168.0.7, login admin / admin) set:
 
-## 2. Test (optional)
-`python3 tools/ad8_test.py <bridge ip> <port>` (original test script; some steps use
-commands this AD-8 rejects).
+| Setting | Value |
+|---|---|
+| Work mode | TCP Server |
+| Local port | any free port (20108 is the integration's default) |
+| Baud rate | 9600 |
+| Data / parity / stop | 8 / none / 1 |
+
+Give the bridge a fixed IP address, save and restart it.
+
+## 2. Test (recommended)
+    python3 tools/ad8_tool.py
+
+It asks for the bridge address, then offers a menu:
+
+1. Guided test of one zone (you pick the zone and input)
+2. Status of all zones
+3. Find volume limits by ear
+4. All zones off
+5. Send your own commands
+
+Start with the source volume low.
 
 ## 3. Install
-HACS > three dots > Custom repositories > your repo URL > type **Integration** > Download > restart.
-Then Settings > Devices & services > Add integration > RTI AD-8. Setup walks through
-sources, all 8 zones and volume limits.
+HACS > three dots > Custom repositories > this repository's URL > type **Integration** >
+Download, then restart Home Assistant.
 
-## 4. Configure
-Open the gear (Configure) on the integration: name sources, set up each zone, then
-**Save and close**. Volume limits can be general or per source. Each range shows as 0-100%. Assign each zone device to an area.
+## 4. Add the integration
+Settings > Devices & services > Add integration > **RTI AD-8**.
 
-## Sources
-- **Sonos:** needs a Sonos with line out (Port or Connect). Set its line-out level to Fixed,
-  wire it to an input, and link its media_player to that input.
-- **Apple TV:** the Apple TV 4K has HDMI output only. You need an HDMI audio extractor
-  (stereo analog out) between it and the AD-8. Add the Apple TV integration and link it.
+1. Bridge IP and port
+2. Name the inputs (leave unused ones blank) and link players
+3. Each zone: name, in use, allowed sources, turn-on source
+4. Volume limits (40 loudest and 60 quietest is a sensible starting point)
 
-Linking shows the source's track info and play/pause/skip on the zone. It does not change
-which physical input is which.
+Then assign each zone device to an area.
+
+## Volume
+The amp's number is attenuation: **lower is louder**. Your loudest number shows as 100%
+and your quietest as 0%. The amp accepts whole numbers, so values round toward quieter.
+Selecting a source in Home Assistant pulls the volume inside that source's range.
+Limits do not restrict keypads or remotes.
+
+## Linking sources
+Linking shows a player's track info and controls on any zone using that input. It does
+not carry audio or turn zones on. Zones sharing an input share playback.
+
+- **Sonos:** needs an analog line out (for example Port or Connect). Set it to Fixed.
+- **Apple TV:** the 4K has HDMI only, so use an HDMI audio extractor with analog out.
 
 ## Music Assistant
-Zones are amplifier outputs, not streamers, so don't add them as players. Music Assistant
-plays to the Sonos (or other streamer). To have it control a zone's power/volume:
-Settings > Providers > Home Assistant plugin > add the zone under power, mute and volume
-controls, then pick it in that player's settings. Set the zone's turn-on source to the
-streamer's input. This suits one zone per player. For several rooms, turn zones on in
-Home Assistant and pick the same source.
+Zones are amplifier outputs, so play to your streamer (such as Sonos), not to a zone.
+In Settings > Providers > Home Assistant plugin, add a zone under power, mute and volume
+controls, then select it in the streamer's player settings. Set that zone's turn-on
+source to the streamer's input.
 
-## Limits
-- The amp is checked every 30 seconds, so keypad changes take a moment to appear.
-- The volume limit applies to changes made through Home Assistant.
-- No loudness control: no working command is known.
+## Commands used
+`ZN` is the zone (01-08). Each command ends with a carriage return.
+
+| Command | Action |
+|---|---|
+| `*ZN01SRC01` | Select input (also turns on) |
+| `*ZN01PWR00` / `PWR01` | Off / on |
+| `*ZN01MUT00` / `MUT01` | Unmute / mute |
+| `*ZN01VOLUP` / `VOLDN` | Step louder / quieter |
+| `*ZN01VOL45` | Set volume number |
+| `*ZN01STA00` | Status |
+
+Reply `#01,1,0,07,-45` is zone, power, mute, input, volume. `#?` means rejected.
+
+## Not supported
+Loudness, bass and treble. No working loudness command is known.
+
+## Troubleshooting
+- **Cannot connect:** check IP, port and TCP Server mode.
+- **No reply:** check 9600 baud, then try a null-modem adapter.
+- **A zone did not appear:** check that it is marked in use.
+- **Changes not saved:** finish with **Save and close** in the Configure menu.
