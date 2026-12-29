@@ -1,0 +1,159 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the serial bridge",
+        "data": {
+          "host": "IP address",
+          "port": "Port"
+        }
+      },
+      "sources": {
+        "title": "Sources",
+        "description": "Leave a name blank to hide an unused input.",
+        "data": {
+          "source_1_name": "Input 1 name",
+          "source_1_player": "Input 1 linked player (optional)",
+          "source_2_name": "Input 2 name",
+          "source_2_player": "Input 2 linked player (optional)",
+          "source_3_name": "Input 3 name",
+          "source_3_player": "Input 3 linked player (optional)",
+          "source_4_name": "Input 4 name",
+          "source_4_player": "Input 4 linked player (optional)",
+          "source_5_name": "Input 5 name",
+          "source_5_player": "Input 5 linked player (optional)",
+          "source_6_name": "Input 6 name",
+          "source_6_player": "Input 6 linked player (optional)",
+          "source_7_name": "Input 7 name",
+          "source_7_player": "Input 7 linked player (optional)",
+          "source_8_name": "Input 8 name",
+          "source_8_player": "Input 8 linked player (optional)"
+        }
+      },
+      "zone": {
+        "title": "Zone {zone}",
+        "data": {
+          "name": "Zone name",
+          "enabled": "Zone in use",
+          "sources": "Allowed sources",
+          "default": "Source to select on turn on"
+        }
+      },
+      "volume": {
+        "title": "Volume limits",
+        "description": "Lower numbers are louder. Leave an input blank to use the general limits. Inputs: {inputs}",
+        "data": {
+          "loudest": "Loudest allowed (slider at 100%)",
+          "quietest": "Quietest (slider at 0%)",
+          "source_1_loudest": "Input 1 loudest",
+          "source_1_quietest": "Input 1 quietest",
+          "source_2_loudest": "Input 2 loudest",
+          "source_2_quietest": "Input 2 quietest",
+          "source_3_loudest": "Input 3 loudest",
+          "source_3_quietest": "Input 3 quietest",
+          "source_4_loudest": "Input 4 loudest",
+          "source_4_quietest": "Input 4 quietest",
+          "source_5_loudest": "Input 5 loudest",
+          "source_5_quietest": "Input 5 quietest",
+          "source_6_loudest": "Input 6 loudest",
+          "source_6_quietest": "Input 6 quietest",
+          "source_7_loudest": "Input 7 loudest",
+          "source_7_quietest": "Input 7 quietest",
+          "source_8_loudest": "Input 8 loudest",
+          "source_8_quietest": "Input 8 quietest"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect. Check the IP, port, and that the bridge is in TCP Server mode.",
+      "duplicate_names": "Source names must be unique",
+      "linked_zone": "You can't link an AD-8 zone as a source player",
+      "default_not_allowed": "The turn-on source must be one of the allowed sources",
+      "volume_order": "The loudest number must be lower than the quietest number"
+    },
+    "abort": {
+      "already_configured": "Already set up"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "RTI AD-8",
+        "description": "Choose Save and close when finished, or changes are lost.",
+        "menu_options": {
+          "sources": "Name sources and link players",
+          "pick_zone": "Set up a zone",
+          "volume": "Volume limits",
+          "save": "Save and close"
+        }
+      },
+      "sources": {
+        "title": "Sources",
+        "description": "Leave a name blank to hide an unused input.",
+        "data": {
+          "source_1_name": "Input 1 name",
+          "source_1_player": "Input 1 linked player (optional)",
+          "source_2_name": "Input 2 name",
+          "source_2_player": "Input 2 linked player (optional)",
+          "source_3_name": "Input 3 name",
+          "source_3_player": "Input 3 linked player (optional)",
+          "source_4_name": "Input 4 name",
+          "source_4_player": "Input 4 linked player (optional)",
+          "source_5_name": "Input 5 name",
+          "source_5_player": "Input 5 linked player (optional)",
+          "source_6_name": "Input 6 name",
+          "source_6_player": "Input 6 linked player (optional)",
+          "source_7_name": "Input 7 name",
+          "source_7_player": "Input 7 linked player (optional)",
+          "source_8_name": "Input 8 name",
+          "source_8_player": "Input 8 linked player (optional)"
+        }
+      },
+      "pick_zone": {
+        "title": "Which zone?",
+        "data": {
+          "zone": "Zone"
+        }
+      },
+      "zone": {
+        "title": "Zone {zone}",
+        "data": {
+          "name": "Zone name",
+          "enabled": "Zone in use",
+          "sources": "Allowed sources",
+          "default": "Source to select on turn on"
+        }
+      },
+      "volume": {
+        "title": "Volume limits",
+        "description": "Lower numbers are louder. Leave an input blank to use the general limits. Inputs: {inputs}",
+        "data": {
+          "loudest": "Loudest allowed (slider at 100%)",
+          "quietest": "Quietest (slider at 0%)",
+          "source_1_loudest": "Input 1 loudest",
+          "source_1_quietest": "Input 1 quietest",
+          "source_2_loudest": "Input 2 loudest",
+          "source_2_quietest": "Input 2 quietest",
+          "source_3_loudest": "Input 3 loudest",
+          "source_3_quietest": "Input 3 quietest",
+          "source_4_loudest": "Input 4 loudest",
+          "source_4_quietest": "Input 4 quietest",
+          "source_5_loudest": "Input 5 loudest",
+          "source_5_quietest": "Input 5 quietest",
+          "source_6_loudest": "Input 6 loudest",
+          "source_6_quietest": "Input 6 quietest",
+          "source_7_loudest": "Input 7 loudest",
+          "source_7_quietest": "Input 7 quietest",
+          "source_8_loudest": "Input 8 loudest",
+          "source_8_quietest": "Input 8 quietest"
+        }
+      }
+    },
+    "error": {
+      "duplicate_names": "Source names must be unique",
+      "linked_zone": "You can't link an AD-8 zone as a source player",
+      "default_not_allowed": "The turn-on source must be one of the allowed sources",
+      "volume_order": "The loudest number must be lower than the quietest number"
+    }
+  }
+}
