@@ -1,0 +1,11 @@
+{
+  "domain": "rti_ad8",
+  "name": "RTI AD-8",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/YOURNAME/rti-ad8",
+  "integration_type": "hub",
+  "iot_class": "assumed_state",
+  "issue_tracker": "https://github.com/YOURNAME/rti-ad8/issues",
+  "version": "0.5.0"
+}
